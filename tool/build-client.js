@@ -1,5 +1,5 @@
-﻿/**
- * Build `lib/client.js` from `data/ru.json`.
+/**
+ * Build `lib/client.js` from `data/ru.json` and `data/notifications.json`.
  *
  * The DSH web client loads plugin bundles as `window.__ModuleLoader__.load({ id,
  * factory })` factories, so the language pack is emitted in that exact shape — no
@@ -12,9 +12,15 @@ import { fileURLToPath } from 'node:url'
 const here = path.dirname(fileURLToPath(import.meta.url))
 const root = path.resolve(here, '..')
 const dataPath = path.join(root, 'data', 'ru.json')
+const notificationsPath = path.join(root, 'data', 'notifications.json')
+const runtimePath = path.join(here, 'notification-translation.js')
 const outPath = path.join(root, 'lib', 'client.js')
 
 const ru = JSON.parse(fs.readFileSync(dataPath, 'utf8'))
+const notificationRules = JSON.parse(fs.readFileSync(notificationsPath, 'utf8'))
+const notificationRuntime = fs
+  .readFileSync(runtimePath, 'utf8')
+  .replace('/* @rules */ null', () => JSON.stringify(notificationRules, null, 2).replace(/\n/g, '\n\t'))
 const namespaces = Object.keys(ru).sort()
 const total = namespaces.reduce((sum, ns) => sum + Object.keys(ru[ns]).length, 0)
 
@@ -41,6 +47,7 @@ window.__ModuleLoader__.load({
 		const LANGUAGE = { id: "ru-RU", label: "Русский (полный)", fallback: "ru" };
 		/** Russian dictionaries, one per client namespace. */
 		const DICTIONARIES = ${dictionaries};
+		${notificationRuntime}
 		/** Required client service: the locale registry. */
 		const inject = ["locale"];
 		/**
@@ -64,6 +71,7 @@ window.__ModuleLoader__.load({
 					}
 				}, \`locale-ru: \${namespace}\`);
 			}
+			setupNotificationTranslation(ctx);
 		}
 		exports.apply = apply;
 		exports.inject = inject;

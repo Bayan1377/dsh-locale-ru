@@ -1,0 +1,38 @@
+{
+  "exact": {
+    "new model available": "Доступна новая модель",
+    "close": "Закрыть",
+    "dismiss": "Закрыть",
+    "got it": "Понятно",
+    "learn more": "Подробнее",
+    "view details": "Подробнее",
+    "try it": "Попробовать",
+    "try it now": "Попробовать",
+    "try now": "Попробовать",
+    "give it a try": "Попробовать",
+    "give it a try!": "Попробуйте!",
+    "open settings": "Открыть настройки",
+    "account settings": "Настройки аккаунта"
+  },
+  "patterns": [
+    {
+      "pattern": "^(.+?)\\s+has been updated to version\\s+(.+?)\\.\\s*(?:give it a try|try it now|try it)!?\\s*$",
+      "flags": "i",
+      "ru": "Модель $1 обновлена до версии $2. Попробуйте!"
+    },
+    {
+      "pattern": "^(.+?)\\s+has been updated to version\\s+(.+?)\\.?\\s*$",
+      "flags": "i",
+      "ru": "Модель $1 обновлена до версии $2."
+    },
+    {
+      "pattern": "^(.+?)\\s+has been updated to\\s+(.+?)\\.\\s*(?:give it a try|try it now|try it)!?\\s*$",
+      "flags": "i",
+      "ru": "Модель $1 обновлена до версии $2. Попробуйте!"
+    }
+  ],
+  "phrases": [
+    ["Give it a try!", "Попробуйте!"],
+    ["has been updated to version", "обновлена до версии"]
+  ]
+}
